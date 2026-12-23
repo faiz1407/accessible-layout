@@ -35,7 +35,8 @@ Everything on the page is reachable and operable without a mouse:
     **View nutrition** button when it closes.
 - Every focused element shows a visible outline (`:focus-visible`), and the
   `−` / `+` buttons are disabled at the range limits, so they drop out of the
-  tab order there.
+  tab order there. When a button disables while focused, focus moves to its
+  sibling instead of being lost to the page.
 - The servings value is an `<output aria-live="polite">`, so screen readers
   announce each change.
 
