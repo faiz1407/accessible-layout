@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Masala Chai · Recipe with adjustable servings</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <p class="eyebrow">Recipe</p>
+    <h1>Masala Chai</h1>
+    <p class="lede">Spiced milk tea. Change the servings and every amount follows.</p>
+  </header>
+
+  <main>
+    <section class="panel" aria-labelledby="servings-heading">
+      <h2 id="servings-heading">Servings</h2>
+      <div class="stepper" role="group" aria-label="Number of servings">
+        <button type="button" id="decrease" class="stepper-button" aria-label="Fewer servings" disabled>−</button>
+        <output id="servings" class="stepper-value" aria-live="polite">2 cups</output>
+        <button type="button" id="increase" class="stepper-button" aria-label="More servings">+</button>
+      </div>
+    </section>
+
+    <div class="columns">
+      <section class="panel" aria-labelledby="ingredients-heading">
+        <h2 id="ingredients-heading">Ingredients</h2>
+        <ul class="ingredients">
+          <li><span class="amount" data-per-serving="120">240</span><span class="unit">ml</span><span class="name">Water</span></li>
+          <li><span class="amount" data-per-serving="80">160</span><span class="unit">ml</span><span class="name">Whole milk</span></li>
+          <li><span class="amount" data-per-serving="2">4</span><span class="unit">g</span><span class="name">Assam tea leaves</span></li>
+          <li><span class="amount" data-per-serving="1">2</span><span class="unit">g</span><span class="name">Fresh ginger, grated</span></li>
+          <li><span class="amount" data-per-serving="1">2</span><span class="unit">pod</span><span class="name">Green cardamom, crushed</span></li>
+          <li><span class="amount" data-per-serving="4">8</span><span class="unit">g</span><span class="name">Sugar</span></li>
+        </ul>
+      </section>
+
+      <section class="panel" aria-labelledby="method-heading">
+        <h2 id="method-heading">Method</h2>
+        <ol class="method">
+          <li>Bring the water to a boil with the ginger and cardamom. Simmer for 3 minutes.</li>
+          <li>Add the tea leaves and steep for 2 minutes.</li>
+          <li>Pour in the milk and sugar. Simmer on low for 3 minutes, stirring so it does not boil over.</li>
+          <li>Strain into cups and serve hot.</li>
+        </ol>
+        <details class="tips">
+          <summary>Tips</summary>
+          <p>Whole milk gives the fullest body. If you use plant milk, simmer a minute less so it does not split.</p>
+        </details>
+      </section>
+    </div>
+
+    <section class="panel" aria-labelledby="nutrition-heading">
+      <h2 id="nutrition-heading">Per cup</h2>
+      <button type="button" id="open-nutrition" class="button">View nutrition</button>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Built for the DevConnect Verified Internship · accessible layout task.</p>
+  </footer>
+
+  <dialog id="nutrition" aria-labelledby="nutrition-title">
+    <h2 id="nutrition-title">Nutrition per cup</h2>
+    <table>
+      <tbody>
+        <tr><th scope="row">Energy</th><td>90 kcal</td></tr>
+        <tr><th scope="row">Fat</th><td>4 g</td></tr>
+        <tr><th scope="row">Carbohydrates</th><td>8 g</td></tr>
+        <tr><th scope="row">of which sugar</th><td>5 g</td></tr>
+        <tr><th scope="row">Protein</th><td>2 g</td></tr>
+        <tr><th scope="row">Caffeine</th><td>20 mg</td></tr>
+      </tbody>
+    </table>
+    <form method="dialog">
+      <button class="button">Close</button>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
