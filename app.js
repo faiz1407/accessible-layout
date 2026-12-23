@@ -20,8 +20,12 @@ function render() {
   for (const el of amounts) {
     el.textContent = formatAmount(Number(el.dataset.perServing) * servings)
   }
+  const focused = document.activeElement
   decrease.disabled = servings === MIN_SERVINGS
   increase.disabled = servings === MAX_SERVINGS
+  // A disabled button loses focus; move it to the sibling so keyboard users keep their place.
+  if (focused === decrease && decrease.disabled) increase.focus()
+  else if (focused === increase && increase.disabled) decrease.focus()
 }
 
 decrease.addEventListener("click", () => {
