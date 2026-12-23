@@ -17,7 +17,9 @@ Open `index.html` in any modern browser. That is the whole setup.
 
 ## How to use it
 
-- Use **−** and **+** to change the servings (1 to 8). Ingredient amounts update.
+- Use **−** and **+** to change the servings (1 to 8). Ingredient amounts update,
+  and the chosen value is kept in the URL (`?servings=3`) so a reload or a shared
+  link shows the same recipe.
 - Open **View nutrition** for the per-cup table; close it with **Close** or Escape.
 - Expand **Tips** if you want the milk note.
 
@@ -48,7 +50,6 @@ scrolling, and the stepper and ingredient rows fit a 320px viewport.
 
 ## What it deliberately does not do
 
-- No persistence: the servings reset on reload.
 - No unit conversion (metric only).
 - The nutrition table is static sample data and does not scale with servings.
 

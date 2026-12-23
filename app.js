@@ -8,7 +8,11 @@ const amounts = document.querySelectorAll(".amount")
 const nutrition = document.querySelector("#nutrition")
 const openNutrition = document.querySelector("#open-nutrition")
 
-let servings = 2
+let servings = clampServings(Number(new URLSearchParams(location.search).get("servings")) || 2)
+
+function clampServings(n) {
+  return Math.min(MAX_SERVINGS, Math.max(MIN_SERVINGS, Math.round(n)))
+}
 
 function formatAmount(value) {
   const rounded = Math.round(value * 10) / 10
@@ -26,6 +30,8 @@ function render() {
   // A disabled button loses focus; move it to the sibling so keyboard users keep their place.
   if (focused === decrease && decrease.disabled) increase.focus()
   else if (focused === increase && increase.disabled) decrease.focus()
+  // Keep the chosen servings in the URL so a reload or a shared link shows the same recipe.
+  history.replaceState(null, "", `?servings=${servings}`)
 }
 
 decrease.addEventListener("click", () => {
