@@ -1,0 +1,239 @@
+:root {
+  color-scheme: light;
+  --bg: #faf6f0;
+  --panel: #ffffff;
+  --ink: #2b2118;
+  --muted: #6f6357;
+  --accent: #9a4b1e;
+  --focus: #1d4ed8;
+  --radius: 12px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 1rem;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.55;
+}
+
+body > * {
+  max-width: 60rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+h1,
+h2 {
+  line-height: 1.2;
+  margin: 0 0 0.5rem;
+}
+
+h1 {
+  font-size: clamp(1.8rem, 6vw, 2.6rem);
+}
+
+h2 {
+  font-size: 1.15rem;
+}
+
+.eyebrow {
+  margin: 0 0 0.25rem;
+  color: var(--accent);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+}
+
+.lede {
+  margin: 0;
+  color: var(--muted);
+}
+
+.site-header {
+  padding: 1rem 0 1.5rem;
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid #e7ddd2;
+  border-radius: var(--radius);
+  padding: 1rem;
+  margin-bottom: 1rem;
+}
+
+.columns {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 44rem) {
+  .columns {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+}
+
+.stepper {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.stepper-button {
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  border: 2px solid var(--accent);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--accent);
+  font-size: 1.3rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.stepper-button:hover {
+  background: #fdf1e7;
+}
+
+.stepper-button:disabled {
+  border-color: #d8cfc5;
+  color: #a89c90;
+  cursor: not-allowed;
+  background: #fff;
+}
+
+.stepper-value {
+  min-width: 6ch;
+  text-align: center;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.ingredients {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.4rem;
+}
+
+.ingredients li {
+  display: flex;
+  gap: 0.5rem;
+  align-items: baseline;
+  min-width: 0;
+}
+
+.amount {
+  min-width: 3.2ch;
+  text-align: right;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.unit {
+  color: var(--muted);
+  min-width: 2.4ch;
+}
+
+.name {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.method {
+  margin: 0 0 1rem;
+  padding-left: 1.3rem;
+}
+
+.method li + li {
+  margin-top: 0.5rem;
+}
+
+.tips summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.tips p {
+  margin: 0.5rem 0 0;
+  color: var(--muted);
+}
+
+.button {
+  min-height: 2.75rem;
+  padding: 0.5rem 1.1rem;
+  border: 2px solid var(--accent);
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.button:hover {
+  background: #7d3a15;
+  border-color: #7d3a15;
+}
+
+dialog {
+  width: min(90vw, 28rem);
+  border: none;
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  color: var(--ink);
+}
+
+dialog::backdrop {
+  background: rgb(0 0 0 / 0.45);
+}
+
+dialog h2 {
+  margin-top: 0;
+}
+
+dialog table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 1rem;
+}
+
+dialog th,
+dialog td {
+  text-align: left;
+  padding: 0.35rem 0;
+  border-bottom: 1px solid #e7ddd2;
+}
+
+dialog th {
+  font-weight: 500;
+  color: var(--muted);
+}
+
+dialog td {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.site-footer {
+  padding: 1rem 0 2rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+/* One visible focus indicator for everything keyboard-reachable. */
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
