@@ -237,3 +237,30 @@ dialog td {
   outline: 3px solid var(--focus);
   outline-offset: 2px;
 }
+
+/* A recipe is usually printed: drop the interactive chrome and stack the columns. */
+@media print {
+  body {
+    padding: 0;
+    background: #fff;
+  }
+
+  .panel {
+    border: none;
+    padding: 0;
+    margin-bottom: 0.75rem;
+    break-inside: avoid;
+  }
+
+  .columns {
+    grid-template-columns: 1fr;
+  }
+
+  .stepper,
+  #servings-panel,
+  #open-nutrition,
+  .site-footer,
+  .eyebrow {
+    display: none;
+  }
+}

@@ -50,5 +50,9 @@ scrolling, and the stepper and ingredient rows fit a 320px viewport.
 
 - No persistence: the servings reset on reload.
 - No unit conversion (metric only).
-- No print stylesheet.
 - The nutrition table is static sample data and does not scale with servings.
+
+## Printing
+
+The page has print styles: the stepper, the nutrition button and the footer are
+hidden, the columns stack, and the recipe prints as a plain sheet.
